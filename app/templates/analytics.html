@@ -33,9 +33,19 @@
     </div>
 
     <script>
+        window.onload = function () 
+        {
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("startDate").value = today;
+            document.getElementById("endDate").value = today;
+        };
+
         function fetchAnalytics() {
-            let startDate = document.getElementById("startDate").value;
-            let endDate = document.getElementById("endDate").value;
+
+            const today = new Date().toISOString().split("T")[0];
+
+            let startDate = document.getElementById("startDate").value || today;
+            let endDate = document.getElementById("endDate").value || today;
             let studentName = document.getElementById("studentName").value;
 
             let url = `/attendance_stats?start_date=${startDate}&end_date=${endDate}`;
