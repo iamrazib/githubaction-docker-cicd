@@ -15,8 +15,14 @@ def mark_attendance(student_id, date, status="Present"):
     """Mark attendance for a student."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("INSERT INTO attendance (student_id, date, status) VALUES (%s, %s, %s)", 
+
+    if(status=="Absent"):
+        cursor.execute("UPDATE attendance SET status=%s WHERE student_id=%s", 
+                   (status, student_id))
+    else:        
+        cursor.execute("INSERT INTO attendance (student_id, date, status) VALUES (%s, %s, %s)", 
                    (student_id, date, status))
+        
     conn.commit()
     cursor.close()
     conn.close()
